@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C0074 · MAX IRP Registration Alert Messaging · Mockup</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+  html, body { margin: 0; height: 100%; font-family: Roboto, Arial, Helvetica, sans-serif; background: #eceff1; color: #262626; }
+  .bar { height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 20px; padding: 0 20px; background: #263238; color: #fff; font-size: 14px; }
+  .bar h1 { margin: 0; font-size: 16px; font-weight: 500; white-space: nowrap; }
+  .bar label { display: flex; align-items: center; gap: 8px; color: #cfd8dc; white-space: nowrap; }
+  .bar select { font: inherit; font-size: 14px; min-height: 36px; padding: 4px 8px; border-radius: 4px; border: 1px solid #90a4ae; background: #fff; color: #262626; cursor: pointer; }
+  .bar select:focus-visible { outline: 3px solid #4fc3f7; outline-offset: 1px; }
+  .note { margin-left: auto; font-size: 12px; color: #b0bec5; text-align: right; line-height: 16px; }
+  .hidden { display: none !important; }
+  iframe { display: block; width: 100%; height: calc(100% - 56px); border: 0; background: #eceff1; }
+</style>
+</head>
+<body>
+  <header class="bar" aria-label="Mockup controls (not MAX UI)">
+    <h1>C0074 · IRP Registration Alert Messaging</h1>
+    <label for="view">View
+      <select id="view">
+        <option value="before">Before – MAX today</option>
+        <option value="after">After – proposed, with decision tree</option>
+      </select>
+    </label>
+    <label for="scenario" id="scenarioWrap">Path
+      <select id="scenario">
+        <option value="Title Only|true">1 · Title Only with ARO/SPI</option>
+        <option value="Title Only|false">2 · Title Only</option>
+        <option value="Title and Registration|true">3 · Title &amp; Registration with ARO/SPI</option>
+        <option value="Title and Registration|false">4 · Title &amp; Registration</option>
+      </select>
+    </label>
+  </header>
+  <iframe id="frame" title="MAX prototype"></iframe>
+
+<script>
+  (function () {
+    var view = document.getElementById('view');
+    var scenario = document.getElementById('scenario');
+    var scenarioWrap = document.getElementById('scenarioWrap');
+    var frame = document.getElementById('frame');
+
+    function load() {
+      var v = view.value;
+      // The After view picks its path inside the decision tree panel.
+      scenarioWrap.classList.toggle('hidden', v !== 'before');
+      var src = v + '.html';
+      if (v === 'before') {
+        var parts = scenario.value.split('|');
+        src += '?service=' + encodeURIComponent(parts[0]) + '&hasAroSpi=' + parts[1];
+      }
+      frame.src = src;
+      history.replaceState(null, '', '#' + v);
+    }
+
+    if (location.hash === '#after') view.value = 'after';
+    view.addEventListener('change', load);
+    scenario.addEventListener('change', load);
+    load();
+  })();
+</script>
+</body>
+</html>
