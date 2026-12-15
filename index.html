@@ -24,6 +24,7 @@
       <select id="view">
         <option value="before">Before – MAX today</option>
         <option value="after">After – proposed, with decision tree</option>
+        <option value="improved">After – improved wording</option>
       </select>
     </label>
     <label for="scenario" id="scenarioWrap">Path
@@ -46,7 +47,7 @@
 
     function load() {
       var v = view.value;
-      // The After view picks its path inside the decision tree panel.
+      // The After views pick their path inside the decision tree panel.
       scenarioWrap.classList.toggle('hidden', v !== 'before');
       var src = v + '.html';
       if (v === 'before') {
@@ -57,7 +58,7 @@
       history.replaceState(null, '', '#' + v);
     }
 
-    if (location.hash === '#after') view.value = 'after';
+    if (location.hash === '#after' || location.hash === '#improved') view.value = location.hash.slice(1);
     view.addEventListener('change', load);
     scenario.addEventListener('change', load);
     load();

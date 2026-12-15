@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C0074 · After (improved wording) · MAX IRP alert</title>
+<script src="./dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Inter:wght@500&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&amp;display=block">
+<style>
+body{margin:0;background:#eceff1}
+a{color:#0288d1;text-decoration:none}a:hover{color:#204e82}
+.mi{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:24px;line-height:1;display:inline-block;vertical-align:middle;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 1}
+.mi-o{font-variation-settings:'FILL' 0}
+.nav-link:hover{opacity:.6}
+.tbl{width:100%;border-collapse:collapse;background:#fff;margin-bottom:30px}
+.tbl th,.tbl td{border:1px solid #d4d4d4;padding:4px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#e5e5e5;color:#525252;font-weight:700}
+.tbl tbody tr:nth-child(even){background:#fafafa}
+.btn{font-family:Inter,'Open Sans',Arial,sans-serif;font-size:14px;font-weight:500;line-height:20px;padding:8px 15px;border-radius:4px;border:1px solid #62b5e2;background:#fff;color:#0288d1;box-shadow:0 0 3px rgba(0,0,0,.15);cursor:pointer;white-space:nowrap}
+.btn:hover{background:#c2e2f4;border-color:#0288d1}
+.btn-primary{background:#0288d1;border-color:#0288d1;color:#fff;box-shadow:0 0 3px rgba(0,0,0,.3)}
+.btn-primary:hover{background:#c2e2f4;color:#0288d1}
+.btn:disabled{background:#e5e5e5;border-color:#d4d4d4;color:#a3a3a3;box-shadow:none;cursor:not-allowed}
+.field:hover{border-color:#0288d1;box-shadow:1px 3px 7px rgba(0,0,0,.15)}
+</style>
+</helmet>
+<div style="display: flex; min-height: 1220px; background: #eceff1; font-family: Roboto, Arial, Helvetica, sans-serif">
+<div style="flex: 1 1 0; min-width: 0; min-height: 1220px; display: flex; flex-direction: column; background: #eceff1; color: #525252; font-family: Roboto, 'Open Sans', Arial, Helvetica, sans-serif; font-size: 14px; position: relative">
+
+  <!-- Environment tab -->
+  <div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 24px; height: 64px; background: rgba(0,0,0,.3); box-shadow: inset -1px -1px 5px rgba(0,0,0,.2); z-index: 3; display: flex; align-items: center; justify-content: center">
+    <span style="transform: rotate(-90deg); color: #fff; font-size: 14px; white-space: nowrap">PreP</span>
+  </div>
+
+  <!-- Top navbar -->
+  <nav aria-label="MAX" style="height: 64px; background: #0099cc; border-bottom: 1px solid rgba(255,255,255,.1); padding-left: 10px; box-sizing: border-box; position: relative; z-index: 2">
+    <div style="max-width: 1263px; height: 64px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center">
+      <button type="button" aria-label="Menu" style="width: 40px; height: 34px; padding: 0; border: 0; background: transparent; color: rgba(255,255,255,.8); text-align: left; cursor: pointer; flex-shrink: 0"><span class="mi">menu</span></button>
+      <a href="#" aria-label="Dashboard - Home" style="width: 125px; padding-right: 20px; box-sizing: border-box; display: flex; justify-content: center; flex-shrink: 0">
+        <svg width="105" height="19" viewBox="0 0 245 44.3" aria-hidden="true">
+          <path fill="#fff" d="M32.4,26.2c-4.5,0-7.8,3.3-7.8,8.4c0,4.5,3.3,7.8,7.8,7.8c5,0,8.4-3.3,8.4-7.8C40.7,29.6,37.4,26.2,32.4,26.2z"></path>
+          <g fill="#fff" opacity="0.6">
+            <path d="M175.2,0.6h-19.5h-13.9c-6.1,0-11.7,4.5-12.8,9.5L126.2,33c-1.1,5,3.4,9.5,9.5,9.5h20.1H169c6.1,0,12.3-4.5,12.8-9.5l3.4-22.9C185.8,5,181.3,0.6,175.2,0.6z M171.8,16.7l-1.7,11.7c-0.6,2.8-3.9,5-7.3,5h-7.2h-11.2c-3.3,0-6.1-2.2-5.6-5l1.7-11.7c0.6-2.8,3.9-5,7.3-5h7.8h10.6C170.2,11.7,172.4,13.9,171.8,16.7z"></path>
+            <path d="M113.8,0H93.7H69.2l-5.6,42.4h30.1h13.9c6.7,0,12.3-4.5,12.8-10l3.4-22.3C125,4.5,120.5,0,113.8,0z M109.3,15.6l-1.7,11.7c0,2.8-3.3,5-6.7,5h-7.3H78.1L80.9,10h12.8h10.6C107.7,10,109.9,12.8,109.3,15.6z"></path>
+            <polygon points="191.4,0 189.1,11.2 210.3,11.2 204.2,41.3 215.3,41.3 221.5,11.2 242.7,11.2 244.9,0"></polygon>
+            <polygon points="31.2,0 0,41.8 13.4,41.8 21.8,29.6 36.3,9.5 41.8,29.6 45.7,41.8 60.2,41.8 46.3,0"></polygon>
+          </g>
+        </svg>
+      </a>
+      <!-- Navbar search -->
+      <div style="display: flex; align-items: center; flex: 1 1 auto; min-width: 0">
+        <div style="background: rgba(0,0,0,.3); padding: 6px 3px 6px 6px; border-radius: 6px 0 0 6px">
+          <div style="position: relative; width: 65px; height: 31px; background: #e5e5e5; border-radius: 6px; box-shadow: inset 0 1px 3px rgba(0,0,0,.3), 0 1px rgba(255,255,255,.1)">
+            <span aria-hidden="true" style="position: absolute; left: 2px; top: 2px; width: 30px; height: 27px; background: #0288d1; border-radius: 6px; box-shadow: inset 0 1px rgba(255,255,255,.2), 0 0 2px rgba(0,0,0,.2)"></span>
+            <button type="button" aria-label="Customer search" aria-pressed="true" style="position: absolute; left: 2px; top: 0; width: 32px; height: 31px; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer"><span class="mi" style="font-size: 22px">person</span></button>
+            <button type="button" aria-label="Vehicle search" aria-pressed="false" style="position: absolute; left: 33px; top: 0; width: 32px; height: 31px; padding: 0; border: 0; background: transparent; color: #0288d1; cursor: pointer"><span class="mi" style="font-size: 22px">directions_car</span></button>
+          </div>
+        </div>
+        <div style="background: rgba(0,0,0,.3); padding: 6px 6px 6px 3px; border-radius: 0 8px 8px 0">
+          <div style="position: relative; width: 320px">
+            <input type="text" aria-label="Customer Search" placeholder="Customer Search..." class="field" style="display: block; width: 100%; box-sizing: border-box; min-height: 31px; padding: 5px 31px 5px 7px; border: 1px solid #d4d4d4; border-radius: 4px; font-family: Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.3; color: #262626; background: #fff">
+            <button type="button" aria-label="Search" style="position: absolute; right: 0; top: 0; height: 100%; width: 31px; padding: 0; border: 1px solid #0288d1; border-radius: 0 4px 4px 0; background: #0288d1; color: #fff; cursor: pointer"><span class="mi" style="font-size: 22px">search</span></button>
+          </div>
+        </div>
+        <a href="#" class="nav-link" style="color: #fff; font-weight: 400; margin-left: 20px; white-space: nowrap">Advanced Search</a>
+      </div>
+      <!-- Right side -->
+      <div style="display: flex; align-items: stretch; height: 64px; flex-shrink: 0">
+        <a href="#" class="nav-link" style="display: flex; align-items: center; gap: 2px; padding: 0 8px; color: #fff; border-left: 1px solid rgba(0,0,0,.2); white-space: nowrap">
+          <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #4ade80; margin: 0 3px"></span>
+          <span style="font-weight: 400; margin-right: 5px">CSR Name</span>
+          <span aria-hidden="true" style="width: 0; height: 0; border-top: 4px solid #fff; border-left: 4px solid transparent; border-right: 4px solid transparent"></span>
+        </a>
+        <a href="#" class="nav-link" aria-label="Check-In" style="display: flex; align-items: center; padding: 0 8px; color: #fff; border-left: 1px solid rgba(0,0,0,.2)"><span class="mi" style="font-size: 30px">recent_actors</span></a>
+        <a href="#" class="nav-link" aria-label="Cart" style="display: flex; align-items: center; padding: 0 8px; color: #fff; border-left: 1px solid rgba(0,0,0,.2)"><span class="mi" style="font-size: 30px">shopping_cart</span></a>
+        <a href="#" class="nav-link" aria-label="Notifications" style="display: flex; align-items: center; padding: 0 8px; color: #fff; border-left: 1px solid rgba(0,0,0,.2)"><span class="mi" style="font-size: 30px">notifications</span></a>
+        <a href="#" class="nav-link" aria-label="Connection Status: Good" style="display: flex; align-items: center; padding: 0 8px; border-left: 1px solid rgba(0,0,0,.2)"><span class="mi" style="color: #15803d; text-shadow: 2px 0 0 rgba(255,255,255,.5), -2px 0 0 rgba(255,255,255,.5), 0 2px 0 rgba(255,255,255,.5), 0 -2px 0 rgba(255,255,255,.5)">favorite</span></a>
+        <a href="#" class="nav-link" aria-label="Help" style="display: flex; align-items: center; padding: 0 8px; color: #fff; border-left: 1px solid rgba(0,0,0,.2)"><span class="mi mi-o" style="font-size: 20px">help</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page header: customer on Check-In, service name on the landing page -->
+  <sc-if value="{{ onLanding }}" hint-placeholder-val="{{ false }}">
+    <header style="background: #fff; border-bottom: 1px solid #d4d4d4; box-shadow: 0 1px 10px rgba(0,0,0,.2); position: relative; z-index: 1">
+      <div style="max-width: 1251px; height: 74px; margin: 0 auto; padding: 0 30px; box-sizing: border-box; display: flex; align-items: center">
+        <h1 style="margin: 0; font-size: 18px; font-weight: 400; color: #525252">{{ cardService }}</h1>
+      </div>
+    </header>
+  </sc-if>
+  <sc-if value="{{ onCheckIn }}" hint-placeholder-val="{{ true }}">
+  <header style="background: #fff; border-bottom: 1px solid #d4d4d4; box-shadow: 0 1px 10px rgba(0,0,0,.2); position: relative; z-index: 1">
+    <div style="max-width: 1251px; height: 74px; margin: 0 auto; padding: 0 10px; box-sizing: border-box; display: flex; align-items: center">
+      <div style="display: flex; column-gap: 10px; min-width: 210px">
+        <a href="#" aria-label="Customer photo" style="width: 65px; height: 65px; flex-shrink: 0; box-sizing: border-box; border: 2px solid #0288d1; border-radius: 50%; background: #d4d4d4; overflow: hidden; display: flex; align-items: flex-end; justify-content: center">
+          <svg width="45" height="60" viewBox="0 0 216 288" aria-hidden="true"><path fill="#ebebeb" d="M108,66.67c29.28,0,52.85,23.57,52.85,52.85s-23.57,54.24-52.85,54.24-52.85-23.57-52.85-52.85,23.57-54.24,52.85-54.24M108,200.88c58.53,0,107.09,23.57,107.09,52.850v34.27H.91v-34.27c0-29.28,48.56-52.85,107.09-52.85Z"></path></svg>
+        </a>
+        <div>
+          <h1 style="margin: 0; font-size: 25px; font-weight: 500; color: #525252">SAMPLE CUSTOMER LLC</h1>
+          <h2 style="margin: 3px 0 0; font-size: 20px; font-weight: 500; color: #204e82; display: flex; flex-wrap: wrap; align-items: baseline">
+            <span>State: </span>
+            <span aria-hidden="true" style="color: rgba(0,0,0,.3); font-family: Inter, Arial, sans-serif; padding: 0 8px">|</span>
+            <span>DL: </span>
+          </h2>
+        </div>
+      </div>
+    </div>
+  </header>
+  </sc-if>
+
+  <!-- Body -->
+  <sc-if value="{{ onCheckIn }}" hint-placeholder-val="{{ true }}">
+  <main style="flex: 1 0 auto; padding: 24px 0 20px">
+    <div style="max-width: 1251px; margin: 0 auto; padding: 0 7.5px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start">
+
+      <!-- Main card -->
+      <div style="flex: 3 1 640px; min-width: 0; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; box-shadow: 1px 1px 3px rgba(0,0,0,.1); padding: 19px; box-sizing: border-box; margin-bottom: 20px">
+
+        <h2 style="margin: 3px 0 9px; font-size: 20px; font-weight: 500; color: #204e82">Open Services</h2>
+        <div style="overflow-x: auto">
+          <table class="tbl">
+            <thead><tr><th>Service</th><th>Details</th><th style="width: 75px"><a href="#" aria-label="Add All Services" aria-disabled="true" style="color: #a3a3a3; pointer-events: none"><span class="mi">library_add</span></a></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ openRows }}" as="o" hint-placeholder-count="0">
+                <tr><td>{{ o.service }}</td><td>{{ o.details }}</td><td style="text-align: center; vertical-align: middle"><a href="#" aria-label="Add Service" style="display: inline-block; color: #0288d1"><span class="mi" style="line-height: .7">add_circle</span></a></td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin: 3px 0 9px; font-size: 20px; font-weight: 500; color: #204e82">Suggested Services</h2>
+        <div style="overflow-x: auto">
+          <table class="tbl">
+            <thead><tr><th>Customer</th><th>Service</th><th>Details</th><th>Suggestion Reason</th><th style="width: 75px">Add</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ suggested }}" as="row" hint-placeholder-count="10">
+                <tr>
+                  <td></td>
+                  <td>{{ row.service }}</td>
+                  <td>{{ row.details }}</td>
+                  <td>{{ row.reason }}</td>
+                  <td style="text-align: center; vertical-align: middle"><a href="#" aria-label="Add Service" style="display: inline-block; color: #0288d1"><span class="mi" style="line-height: .7">add_circle</span></a></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin: 3px 0 9px; font-size: 20px; font-weight: 500; color: #204e82">Queued Services</h2>
+        <div style="overflow-x: auto">
+          <table class="tbl">
+            <thead><tr><th>Service</th><th>Details</th><th>Business Unit</th><th>Agent Name</th><th>CSR</th><th>Status</th><th style="width: 75px">Add</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- E1: inline error after No on the IRP alert -->
+        <sc-if value="{{ showE1 }}" hint-placeholder-val="{{ false }}">
+          <section aria-labelledby="e1-h" role="alert" style="background: #fff; border: 1px solid #f0c48f; border-radius: 4px; margin: 0 0 16px; overflow: hidden">
+            <div style="background: #faebd7; border-bottom: 1px solid #f0c48f; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center">
+              <h2 id="e1-h" style="margin: 0; font-size: 20px; font-weight: 400; color: #e8823a">Alerts</h2>
+              <button type="button" aria-label="Close alerts" style="background: transparent; border: 0; color: #a3a3a3; font-size: 22px; cursor: pointer; padding: 0">×</button>
+            </div>
+            <p style="margin: 0; padding: 14px 16px; color: #525252; font-size: 16px; line-height: 1.5; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #8f2a1c; color: #fff; font-weight: 700; font-size: 16px">!</span><span><b style="color: #8f2a1c; font-weight: 500">Error -</b> Unable to process, please contact the Motor Carrier business unit</span></p>
+          </section>
+        </sc-if>
+        <h2 style="margin: 3px 0 9px; font-size: 20px; font-weight: 500; color: #204e82">Add Service</h2>
+        <fieldset style="background: #f5f5f5; border: 1px solid #d4d4d4; border-radius: 6px; margin: 0 0 30px; padding: 19px 19px 0; min-width: 0">
+          <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add Service</legend>
+          <div style="display: flex; flex-wrap: wrap; margin: 0 -7.5px">
+            <!-- Service -->
+            <div style="flex: 1 1 300px; padding: 0 7.5px; box-sizing: border-box; margin-bottom: 20px">
+              <label for="svc" style="display: block; font-size: 14px; font-weight: 500; color: #525252; margin-bottom: 5px">Service<span style="color: #b91c1c; font-size: 16px; font-weight: 700"> *</span></label>
+              <div style="position: relative">
+                <span class="mi" aria-hidden="true" style="position: absolute; left: 2px; top: 4px; color: #a3a3a3">search</span>
+                <input id="svc" type="text" value="{{ svcValue }}" class="field" style="display: block; width: 100%; box-sizing: border-box; min-height: 31px; padding: 5px 7px 5px 25px; border: 1px solid #0288d1; border-radius: 6px 0 0 6px; background: #f2f9fd; font-family: Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.3; color: #262626; outline: none">
+              </div>
+            </div>
+            <!-- Search Customer -->
+            <div style="flex: 1 1 300px; padding: 0 7.5px; box-sizing: border-box; margin-bottom: 20px">
+              <span style="display: block; font-size: 14px; font-weight: 500; color: #525252; margin-bottom: 5px">Search Customer<span style="color: #b91c1c; font-size: 16px; font-weight: 700"> *</span></span>
+              <div style="position: relative; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; box-shadow: 1px 1px 3px rgba(0,0,0,.1); padding: 19px; display: flex; align-items: flex-start">
+                <div style="width: 70px; flex-shrink: 0; margin-right: 10px; aspect-ratio: 3 / 4; border-radius: 6px; background: #d4d4d4; overflow: hidden; display: flex; align-items: flex-end; justify-content: center">
+                  <svg width="70" height="93" viewBox="0 0 216 288" aria-hidden="true"><path fill="#ebebeb" d="M108,66.67c29.28,0,52.85,23.57,52.85,52.85s-23.57,54.24-52.85,54.24-52.85-23.57-52.85-52.85,23.57-54.24,52.85-54.24M108,200.88c58.53,0,107.09,23.57,107.09,52.85v34.27H.91v-34.27c0-29.28,48.56-52.85,107.09-52.85Z"></path></svg>
+                </div>
+                <div style="flex: 1 1 auto; min-width: 0; padding-right: 25px">
+                  <div style="display: flex; align-items: flex-start; gap: 4px">
+                    <a href="#" style="font-weight: 500; font-size: 14px; max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">SAMPLE CUSTOMER LLC</a>
+                    <a href="#" aria-label="Open Record Summary" style="color: #0288d1"><span class="mi" style="vertical-align: top">open_in_new</span></a>
+                  </div>
+                  <div style="font-weight: 700">Customer Number: 000000</div>
+                  <div>123 Sample St, Anytown, AZ 85000</div>
+                </div>
+                <a href="#" aria-label="Remove customer" style="position: absolute; right: 10px; top: 10px; color: #0288d1"><span class="mi">cancel</span></a>
+              </div>
+            </div>
+          </div>
+          <!-- Vehicle -->
+          <div style="margin-bottom: 20px">
+            <span style="display: block; font-size: 14px; font-weight: 500; color: #525252; margin-bottom: 5px">Vehicle<span style="color: #b91c1c; font-size: 16px; font-weight: 700"> *</span></span>
+            <div style="position: relative; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; box-shadow: 1px 1px 3px rgba(0,0,0,.1); padding: 19px 54px 19px 19px">
+              <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 5px">
+                <li><b>VIN:</b>&nbsp;SAMPLEVIN00000001</li>
+                <li><b>Year/Make/Model:</b>&nbsp;2022 Kenworth T680</li>
+                <li><b>Owner:</b> EXISTING OWNER</li>
+              </ul>
+              <a href="#" aria-label="Remove vehicle" style="position: absolute; right: 10px; top: 10px; color: #0288d1"><span class="mi">cancel</span></a>
+            </div>
+          </div>
+        </fieldset>
+        <div style="display: flex; justify-content: flex-end; gap: 5px; flex-wrap: wrap">
+          <button type="button" class="btn">Cancel</button>
+          <sc-if value="{{ addEnabled }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="btn btn-primary" onClick="{{ doAdd }}" style="padding-left: 30px; padding-right: 30px">Add</button>
+          </sc-if>
+          <sc-if value="{{ addDisabled }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="btn btn-primary" disabled style="padding-left: 30px; padding-right: 30px">Add</button>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- Services sidebar -->
+      <aside style="flex: 1 1 220px; min-width: 0; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; box-shadow: 1px 1px 3px rgba(0,0,0,.1); padding: 16px 19px 19px; box-sizing: border-box; margin-bottom: 20px">
+        <h2 style="margin: 3px 0 9px; font-size: 20px; font-weight: 500; color: #204e82">Services</h2>
+        <sc-if value="{{ added }}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px solid #d4d4d4; border-radius: 4px; padding: 8px 10px; position: relative">
+            <span aria-hidden="true" style="position: absolute; right: 8px; top: 6px; color: #c2c2c2"><span class="mi" style="font-size: 16px">close</span></span>
+            <div style="font-weight: 500; color: #262626; padding-right: 20px">{{ svcValue }}</div>
+            <div>SAMPLE CUSTOMER LLC</div>
+            <div>2022 Kenworth T680</div>
+          </div>
+        </sc-if>
+        <div style="margin-top: 15px; display: flex; gap: 5px; flex-wrap: wrap">
+          <sc-if value="{{ added }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="btn" onClick="{{ beginServices }}">Begin Services</button>
+          </sc-if>
+          <sc-if value="{{ notAdded }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="btn" disabled>Begin Services</button>
+          </sc-if>
+          <button type="button" class="btn btn-primary" disabled>Check In</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- Body: service landing page after the ARO/SPI alert -->
+  <sc-if value="{{ onLanding }}" hint-placeholder-val="{{ false }}">
+  <main style="flex: 1 0 auto; padding: 24px 0 20px; position: relative">
+    <span aria-hidden="true" style="position: absolute; left: 6px; top: 10px; color: #a3a3a3; font-size: 12px">&lt;</span>
+    <div style="max-width: 1251px; margin: 0 auto; padding: 0 7.5px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start">
+      <div style="flex: 3 1 640px; min-width: 0; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; box-shadow: 1px 1px 3px rgba(0,0,0,.1); padding: 19px; box-sizing: border-box">
+
+        <sc-if value="{{ showGreen }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display: flex; align-items: center; gap: 12px; background: #e8f6ee; border: 1px solid #15803d; border-radius: 4px; padding: 12px 16px; margin-bottom: 14px; color: #14532d; font-size: 15px">
+            <span class="mi" style="color: #15803d">check_circle</span>
+            <span><b>IRP apportioned registration canceled.</b> Continue the {{ cardService }} for the new owner.</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showAlertsBox }}" hint-placeholder-val="{{ true }}">
+          <section aria-labelledby="land-alerts-h" style="background: #fff; border: 1px solid #f0d2b4; border-radius: 4px; margin-bottom: 14px; overflow: hidden">
+            <div style="background: #fdf0e1; border-bottom: 1px solid #f0d2b4; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center">
+              <h2 id="land-alerts-h" style="margin: 0; font-size: 15px; font-weight: 500; color: #e46a2b">Alerts</h2>
+              <button type="button" aria-label="Close alerts" style="background: transparent; border: 0; color: #a3a3a3; font-size: 18px; cursor: pointer; padding: 0">×</button>
+            </div>
+            <sc-if value="{{ showConfWarn }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 10px 14px; display: flex; align-items: center; gap: 24px; border-bottom: 1px solid #f5e3d3">
+                <p style="margin: 0; flex: 1 1 auto; color: #525252; line-height: 1.5"><span class="mi" aria-hidden="true" style="color: #e46a2b; font-size: 20px; margin-right: 4px">warning</span><b style="color: #e46a2b">Confirmation Warning</b>- By clicking Continue, a Delete Vehicle Supplement will be processed. Apportioned registration will be canceled.</p>
+                <div style="display: flex; gap: 10px; flex-shrink: 0">
+                  <button type="button" onClick="{{ confNo }}" style="width: 120px; min-height: 32px; background: #f57c00; border: 1px solid #f57c00; border-radius: 3px; color: #fff; font-family: Roboto, Arial, sans-serif; font-size: 14px; cursor: pointer">No</button>
+                  <button type="button" onClick="{{ confYes }}" style="width: 120px; min-height: 32px; background: #f57c00; border: 1px solid #f57c00; border-radius: 3px; color: #fff; font-family: Roboto, Arial, sans-serif; font-size: 14px; cursor: pointer">Yes</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ showNmvtis }}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 10px 14px; display: flex; align-items: center; gap: 24px">
+                <p style="margin: 0; flex: 1 1 auto; color: #525252; line-height: 1.5; display: flex; align-items: center; gap: 6px"><span class="mi" aria-hidden="true" style="color: #b91c1c; font-size: 20px">error</span><span><b style="color: #b91c1c">NMVTIS:</b> NMVTIS returned vehicle title.</span></p>
+                <button type="button" style="min-width: 120px; min-height: 32px; padding: 0 16px; background: #f57c00; border: 1px solid #f57c00; border-radius: 3px; color: #fff; font-family: Roboto, Arial, sans-serif; font-size: 14px; cursor: pointer; flex-shrink: 0">Click To Open</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ alertsEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 10px 14px; min-height: 20px"></div>
+            </sc-if>
+          </section>
+        </sc-if>
+
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid #d4d4d4; margin-bottom: 16px">
+          <div role="tablist" style="display: flex; align-items: flex-end; gap: 2px">
+            <button type="button" role="tab" aria-selected="{{ mainTabSel }}" onClick="{{ showMainTab }}" style="{{ mainTabStyle }}">{{ firstTab }}</button>
+            <button type="button" role="tab" aria-selected="{{ ownersTabSel }}" onClick="{{ showOwnersTab }}" style="{{ ownersTabStyle }}">Owners</button>
+            <button type="button" role="tab" aria-selected="false" style="padding: 10px 14px; background: transparent; border: 0; color: #0288d1; font-family: Roboto, Arial, sans-serif; font-size: 13px; cursor: pointer">Vehicle</button>
+            <button type="button" role="tab" aria-selected="false" style="padding: 10px 14px; background: transparent; border: 0; color: #0288d1; font-family: Roboto, Arial, sans-serif; font-size: 13px; cursor: pointer">Documents</button>
+            <sc-if value="{{ showNmvtis }}" hint-placeholder-val="{{ true }}">
+              <span aria-label="1 document" style="margin: 0 0 10px 4px; width: 18px; height: 18px; border-radius: 50%; background: #b23b3b; color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center">1</span>
+            </sc-if>
+          </div>
+          <button type="button" class="btn btn-primary" style="margin-bottom: 8px; padding-left: 36px; padding-right: 36px">Confirm</button>
+        </div>
+
+        <!-- Title / Title and Registration tab -->
+        <sc-if value="{{ onMainTab }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #204e82">Title</h3>
+              <button type="button" class="btn" style="padding: 4px 12px; border-radius: 16px; display: inline-flex; align-items: center; gap: 4px"><span class="mi" style="font-size: 20px">add_circle</span>Notes</button>
+            </div>
+            <div style="background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 16px">
+              <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 16px">
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Received Date<span style="color: #b91c1c"> *</span></span><span style="display: flex"><input type="text" value="12/07/2026" style="flex: 1; min-width: 0; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px 0 0 4px; font: inherit; color: #262626"><span class="mi" style="background: #0288d1; color: #fff; border-radius: 0 4px 4px 0; padding: 3px 6px; font-size: 20px">calendar_month</span></span></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Ownership Date<span style="color: #b91c1c"> *</span></span><span style="display: flex"><input type="text" value="{{ ownershipDate }}" style="{{ lockedInput }}"><span class="mi" style="{{ lockedCal }}">calendar_month</span></span></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Ownership Reason<span style="color: #b91c1c"> *</span></span><select style="{{ lockedSelect }}"><option>Regular</option></select></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Title Type</span><input type="text" value="Original" disabled style="width: 100%; box-sizing: border-box; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px; background: #e5e5e5; font: inherit; color: #737373"></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Previous Odometer Reading</span><input type="text" value="0" disabled style="width: 100%; box-sizing: border-box; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px; background: #e5e5e5; font: inherit; color: #737373"></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Odometer Reading<span style="color: #b91c1c"> *</span></span><input type="text" value="0" style="width: 100%; box-sizing: border-box; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; color: #262626"></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Unit<span style="color: #b91c1c"> *</span></span><select style="width: 100%; min-height: 29px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; background: #fff"><option>- Select -</option></select></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Reading Type<span style="color: #b91c1c"> *</span></span><select style="width: 100%; min-height: 29px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; background: #fff"><option>- Select -</option></select></label>
+              </div>
+              <label style="display: flex; align-items: center; gap: 6px; margin: 14px 0"><input type="checkbox" checked> Currently Titled in Another State</label>
+              <div style="background: #fff; border: 1px solid #e5e5e5; border-radius: 4px; padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Title State<span style="color: #b91c1c"> *</span></span><select style="width: 100%; min-height: 29px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; background: #fff"><option>- Select -</option></select></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Title Number<span style="color: #b91c1c"> *</span></span><input type="text" style="width: 100%; box-sizing: border-box; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit"></label>
+                <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Title Issue Date<span style="color: #b91c1c"> *</span></span><span style="display: flex"><input type="text" style="flex: 1; min-width: 0; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px 0 0 4px; font: inherit"><span class="mi" style="background: #0288d1; color: #fff; border-radius: 0 4px 4px 0; padding: 3px 6px; font-size: 20px">calendar_month</span></span></label>
+              </div>
+              <div style="margin-top: 14px; font-weight: 500">Title Options</div>
+              <label style="display: flex; align-items: center; gap: 6px; margin-top: 6px"><input type="checkbox"> Calculate title penalty fee because received date is greater than 15 days past the ownership date</label>
+              <label style="display: flex; align-items: center; gap: 6px; margin-top: 6px"><input type="checkbox"> Calculate title penalty fee for Mobile Home, Arizona dealer sale or operation of law transfer because received date is greater than 30 days past the ownership date</label>
+            </div>
+
+            <sc-if value="{{ showPrevTitle }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 18px">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
+                  <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #204e82">Previous Title</h3>
+                  <button type="button" class="btn" style="padding: 4px 12px; border-radius: 16px; display: inline-flex; align-items: center; gap: 4px"><span class="mi" style="font-size: 20px">add_circle</span>Notes</button>
+                </div>
+                <div style="background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 16px">
+                  <sc-for list="{{ prevTitle }}" as="f" hint-placeholder-count="8">
+                    <label style="display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">{{ f.label }}</span><input type="text" value="{{ f.value }}" disabled style="width: 100%; box-sizing: border-box; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px; background: #e5e5e5; font: inherit; color: #525252"></label>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="margin-top: 18px">
+                <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 500; color: #204e82">Use Tax</h3>
+                <div style="background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 14px 16px"><label style="display: flex; align-items: center; gap: 6px"><input type="checkbox"> I Need to Collect Use Tax</label></div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showRenewQ }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 18px">
+                <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 500; color: #204e82">Registration</h3>
+                <div style="background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 14px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+                  <span>Registration is not expired. Extend/renew the registration?</span>
+                  <label style="display: inline-flex; align-items: center; gap: 4px"><input type="radio" name="renew"> Yes</label>
+                  <label style="display: inline-flex; align-items: center; gap: 4px"><input type="radio" name="renew"> No</label>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ showPrevReg }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #204e82">Registration</h3>
+                <div style="background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 14px 16px; color: #737373">Registration details</div>
+                <h3 style="margin: 6px 0 0; font-size: 16px; font-weight: 500; color: #204e82">Previous Registration</h3>
+                <div style="background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 14px 16px; color: #737373">Previous registration details</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- Owners tab -->
+        <sc-if value="{{ onOwnersTab }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #204e82">New Ownership Info</h3>
+              <button type="button" class="btn" style="padding: 4px 12px; border-radius: 16px; display: inline-flex; align-items: center; gap: 4px"><span class="mi" style="font-size: 20px">add_circle</span>Add Customer</button>
+            </div>
+            <div style="background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 4px; padding: 16px">
+              <div style="display: flex; gap: 16px; align-items: flex-start">
+                <div aria-hidden="true" style="width: 64px; height: 80px; border-radius: 6px; background: #d4d4d4; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; flex-shrink: 0">
+                  <svg width="60" height="80" viewBox="0 0 216 288"><path fill="#ebebeb" d="M108,66.67c29.28,0,52.85,23.57,52.85,52.85s-23.57,54.24-52.85,54.24-52.85-23.57-52.85-52.85,23.57-54.24,52.85-54.24M108,200.88c58.53,0,107.09,23.57,107.09,52.85v34.27H.91v-34.27c0-29.28,48.56-52.85,107.09-52.85Z"></path></svg>
+                </div>
+                <label style="flex: 1; display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Customer</span><select style="width: 100%; min-height: 29px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; background: #fff"><option>{{ ownerTab }}</option></select></label>
+                <label style="flex: 1; display: block"><span style="display: block; font-weight: 500; margin-bottom: 4px">Mailing Address</span><input type="text" value="{{ ownerAddress }}" disabled style="width: 100%; box-sizing: border-box; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px; background: #e5e5e5; font: inherit; color: #525252"></label>
+              </div>
+              <div style="display: flex; gap: 16px; margin-top: 14px">
+                <label style="display: block; width: 140px"><span style="display: block; font-weight: 500; margin-bottom: 4px">Role Type<span style="color: #b91c1c"> *</span></span><select style="{{ roleSelect }}"><option>Owner</option></select></label>
+                <label style="display: block; width: 90px"><span style="display: block; font-weight: 500; margin-bottom: 4px">Priority<span style="color: #b91c1c"> *</span></span><select style="width: 100%; min-height: 29px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; background: #fff"><option>1</option></select></label>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 14px 36px; margin-top: 16px">
+                <span style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Title Mail<span class="mi" style="color: #0288d1; font-size: 20px">star</span></span>
+                <sc-if value="{{ isTnrPage }}" hint-placeholder-val="{{ true }}">
+                  <span style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Registration Mail<span class="mi" style="color: #0288d1; font-size: 20px">star</span></span>
+                </sc-if>
+                <span style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Notes<span class="mi" style="color: #0288d1; font-size: 20px">sticky_note_2</span></span>
+                <span style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Add an Exemption<span class="mi" style="color: #0288d1; font-size: 20px">add_circle</span></span>
+                <span style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Remove Ownership<span class="mi" style="color: #0288d1; font-size: 20px">cancel</span></span>
+                <sc-if value="{{ yesPath }}" hint-placeholder-val="{{ false }}">
+                  <span style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">Edit Customer<span class="mi" style="color: #0288d1; font-size: 20px">edit</span></span>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <aside style="flex: 1 1 220px; min-width: 0; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; box-shadow: 1px 1px 3px rgba(0,0,0,.1); padding: 16px 19px 19px; box-sizing: border-box; margin-bottom: 20px">
+        <h2 style="margin: 3px 0 9px; font-size: 18px; font-weight: 500; color: #204e82">Services</h2>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px">Count (1) <span class="mi" style="color: #0288d1; font-size: 20px">refresh</span></div>
+        <div style="border: 2px solid #4caf50; border-radius: 4px; padding: 8px 10px; position: relative">
+          <span aria-hidden="true" style="position: absolute; right: 8px; top: 6px; display: flex; gap: 2px; color: #c2c2c2"><span class="mi" style="font-size: 16px">pause</span><span class="mi" style="font-size: 16px">undo</span><span class="mi" style="font-size: 16px">delete</span></span>
+          <div style="display: flex; align-items: center; gap: 4px; padding-right: 60px"><a href="#" style="font-weight: 500">{{ cardService }}</a><span class="mi" style="font-size: 16px; color: #15803d">sync</span></div>
+          <div style="font-weight: 700; color: #262626">{{ cardOwner }}</div>
+          <div>2022 Kenworth T680</div>
+          <div>SAMPLEVIN00000001</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- Bottom info bar -->
+  <footer style="background: #204e82; box-shadow: 0 0 5px rgba(0,0,0,.5); color: rgba(255,255,255,.8)">
+    <div style="max-width: 1235px; margin: 0 auto; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 34px; box-sizing: border-box; padding-right: 0">
+      <div style="position: relative; min-width: 380px; margin-left: 19px; display: flex; align-items: center; align-self: stretch">
+        <a href="#" style="position: absolute; left: -19px; top: 0; bottom: 0; display: flex; align-items: center; background: #0288d1; color: #fff; font-weight: 400; padding: 0 10px 0 15px"><span class="mi" style="font-size: 14px; margin-right: 5px">vertical_align_top</span>Back to Top</a>
+        <span style="margin-left: 135px; display: flex; align-items: center"><span class="mi" style="font-size: 14px; margin-right: 5px">schedule</span>2:44 pm</span>
+      </div>
+      <div style="padding: 5px 0">Special Projects IT</div>
+      <div style="padding: 5px 0; display: flex; align-items: center"><span class="mi" style="font-size: 14px; margin-right: 5px">date_range</span>Monday, November 30th 2026</div>
+    </div>
+  </footer>
+
+  <!-- Prototype control (not MAX UI) -->
+  <button type="button" onClick="{{ restart }}" aria-label="Restart prototype" style="position: absolute; right: 24px; bottom: 56px; z-index: 12; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; background: #fff7d6; border: 1px dashed #b45309; border-radius: 22px; color: #92400e; font-family: Roboto, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.2)"><span class="mi" style="font-size: 20px">restart_alt</span>Restart</button>
+
+  <!-- Design note (not MAX UI) -->
+  <sc-if value="{{ showNote }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; bottom: 110px; right: 24px; z-index: 11; width: 320px; background: #fff7d6; border: 1px dashed #b45309; border-radius: 6px; padding: 12px 14px; font-size: 14px; color: #262626; line-height: 1.4; box-shadow: 0 2px 6px rgba(0,0,0,.15)">
+      <div style="font-weight: 700; color: #92400e; margin-bottom: 4px">{{ noteTitle }}</div>
+      <div>{{ note }}</div>
+      <button type="button" onClick="{{ restart }}" style="margin-top: 10px; background: transparent; border: 0; padding: 0; color: #0288d1; font-weight: 500; cursor: pointer; font-family: inherit; font-size: 14px">Restart flow</button>
+    </div>
+  </sc-if>
+
+  <!-- Service Prequal modal: what No on the IRP alert leads to -->
+  <sc-if value="{{ showPrequal }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 10; background: rgba(0,0,0,.5); display: flex; justify-content: center; align-items: flex-start; padding: 24px 92px; box-sizing: border-box">
+      <div role="dialog" aria-modal="true" aria-labelledby="prequal-title" style="width: 100%; max-width: 1000px; background: #fff; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,.5); overflow: hidden">
+        <div style="padding: 18px 24px; border-bottom: 1px solid #e5e5e5; display: flex; justify-content: space-between; align-items: center">
+          <h2 id="prequal-title" style="margin: 0; font-size: 18px; font-weight: 500; color: #262626">Service Prequal</h2>
+          <button type="button" aria-label="Close" onClick="{{ restart }}" style="background: transparent; border: 0; color: #a3a3a3; font-size: 20px; cursor: pointer; padding: 0">×</button>
+        </div>
+        <div style="padding: 18px 24px">
+          <section role="alert" aria-labelledby="pq-alerts-h" style="border: 1px solid #f0c48a; border-radius: 4px; overflow: hidden; margin-bottom: 18px">
+            <div style="background: #fbebd5; border-bottom: 1px solid #f0c48a; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center">
+              <h3 id="pq-alerts-h" style="margin: 0; font-size: 16px; font-weight: 500; color: #e46a2b">Alerts</h3>
+              <span aria-hidden="true" style="color: #a3a3a3; font-size: 18px">×</span>
+            </div>
+            <p style="margin: 0; padding: 14px; color: #525252; display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #8f2a1c; color: #fff; font-weight: 700; font-size: 15px; flex-shrink: 0">!</span><span><b style="color: #8f2a1c; font-weight: 500">{{ prequalLabel }}</b> {{ prequalMsg }}</span></p>
+          </section>
+          <h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 500; color: #204e82">Add Service</h3>
+          <div style="background: #f5f5f5; border: 1px solid #d4d4d4; border-radius: 6px; padding: 18px">
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px">
+              <div style="flex: 1 1 300px">
+                <span style="display: block; font-weight: 500; margin-bottom: 5px">Service<span style="color: #b91c1c"> *</span></span>
+                <div style="display: flex; align-items: center; gap: 6px; min-height: 31px; padding: 0 8px; border: 1px solid #d4d4d4; border-radius: 4px; background: #e5e5e5; color: #525252"><span class="mi" style="color: #737373; font-size: 20px">search</span>{{ svcValue }}</div>
+              </div>
+              <div style="flex: 1 1 300px">
+                <span style="display: block; font-weight: 500; margin-bottom: 5px">Search Customer<span style="color: #b91c1c"> *</span></span>
+                <div style="position: relative; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; padding: 16px; display: flex; gap: 12px">
+                  <div aria-hidden="true" style="width: 60px; height: 80px; border-radius: 6px; background: #d4d4d4; flex-shrink: 0"></div>
+                  <div><a href="#" style="font-weight: 500">SAMPLE CUSTOMER LLC</a><div style="font-weight: 700">Customer Number: 000000</div><div>123 Sample St, Anytown, AZ 85000</div></div>
+                  <span class="mi" aria-hidden="true" style="position: absolute; right: 10px; top: 10px; color: #0288d1">cancel</span>
+                </div>
+              </div>
+            </div>
+            <span style="display: block; font-weight: 500; margin-bottom: 5px">Vehicle<span style="color: #b91c1c"> *</span></span>
+            <div style="position: relative; background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; padding: 16px 50px 16px 16px"><b>VIN:</b> SAMPLEVIN00000001 <b>Year/Make/Model:</b> 2022 Kenworth T680 <b>Owner:</b> EXISTING OWNER<span class="mi" aria-hidden="true" style="position: absolute; right: 10px; top: 12px; color: #0288d1">cancel</span></div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px">
+            <button type="button" class="btn" onClick="{{ restart }}" style="padding-left: 24px; padding-right: 24px">Cancel</button>
+            <button type="button" class="btn btn-primary" disabled style="padding-left: 24px; padding-right: 24px">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- MAX pop-ups: A1 IRP alert (no ×) and A2 ARO/SPI alert (with ×) -->
+  <sc-if value="{{ showModal }}" hint-placeholder-val="{{ true }}">
+    <div style="position: absolute; inset: 0; z-index: 10; background: rgba(0,0,0,.5); display: flex; justify-content: center; align-items: flex-start; padding: 24px 92px; box-sizing: border-box">
+      <div role="dialog" aria-modal="true" aria-labelledby="irp-alert-title" style="width: 100%; max-width: 1180px; background: #fff; border-radius: 6px; box-shadow: 0 5px 15px rgba(0,0,0,.5); overflow: hidden">
+        <div style="padding: 20px 24px; border-bottom: 1px solid #e5e5e5; display: flex; justify-content: space-between; align-items: center">
+          <h2 id="irp-alert-title" style="margin: 0; font-size: 18px; font-weight: 500; color: #262626">{{ modal.title }}</h2>
+          <sc-if value="{{ modal.hasX }}" hint-placeholder-val="{{ false }}">
+            <button type="button" aria-label="Close" data-esc="1" onClick="{{ modal.onX }}" style="background: transparent; border: 0; color: #a3a3a3; font-size: 20px; cursor: pointer; padding: 0">×</button>
+          </sc-if>
+        </div>
+        <div style="padding: 20px 24px; border-bottom: 1px solid #e5e5e5; font-size: 16px; color: #262626; line-height: 1.4">{{ modal.message }}</div>
+        <div style="padding: 16px 24px; display: flex; justify-content: flex-end; gap: 6px">
+          <sc-if value="{{ modal.single }}" hint-placeholder-val="{{ false }}">
+            <button type="button" class="btn btn-primary" onClick="{{ modal.onYes }}" style="font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 11px 18px; background: #4a8fd8; border-color: #4a8fd8">{{ modal.okLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ modal.double }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="btn" data-esc="2" onClick="{{ modal.onNo }}" style="font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 11px 18px">No</button>
+            <button type="button" class="btn btn-primary" onClick="{{ modal.onYes }}" style="{{ modal.yesStyle }}">{{ modal.yesLabel }}</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+<!-- Reference panel: live decision tree (prototype aid, not MAX UI) -->
+<aside aria-label="Decision tree" style="order: -1; width: 480px; flex-shrink: 0; box-sizing: border-box; background: #ffffff; border-right: 1px solid #d4d4d4; box-shadow: 2px 0 8px rgba(0,0,0,.08); position: relative; z-index: 13; padding: 24px; display: flex; flex-direction: column; gap: 0; color: #262626; font-size: 13px; line-height: 18px">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px">
+    <h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; color: #204e82">Decision tree · improved wording</h2>
+    <button type="button" class="btn" onClick="{{ restart }}" style="display: flex; align-items: center; gap: 4px; min-height: 40px"><span class="mi" style="font-size: 20px">restart_alt</span>Restart</button>
+  </div>
+
+  <div style="font-size: 13px; color: #525252; margin-bottom: 4px">Path: <b style="color: #262626">{{ pathLabel }}</b></div>
+  <div style="font-size: 12px; color: #525252; margin-bottom: 16px">Pick one of the four paths at the bottom of this panel.</div>
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: #525252; margin-bottom: 20px">
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 3px #0288d1"></span>You are here</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 2px #15803d"></span>Path taken</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; border: 1px solid #d4d4d4; opacity: .35"></span>Not on this path</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; border: 1px dashed #7c3aed"></span>To be confirmed</span>
+  </div>
+
+  <div style="{{ ns.pick }}"><b>CSR picks the vehicle</b><br>{{ svcName }} on an IRP vehicle</div>
+  <div style="display: flex; align-items: center; gap: 8px; height: 20px; padding-left: 20px"><span style="width: 2px; height: 20px; background: #a3a3a3"></span></div>
+
+  <div style="display: flex; align-items: center; gap: 8px">
+    <div style="flex: 1 1 0; min-width: 0; {{ ns.a1 }}"><b>Alert 1</b><br>"Changing ownership will cancel this IRP Apportioned Registration. Would you like to continue with the {{ svcName }}?"<br>No · Yes, Continue</div>
+    <span style="font-size: 12px; color: #525252; white-space: nowrap">No →</span>
+    <div style="width: 132px; flex-shrink: 0; {{ ns.stop1 }}"><b>End of service</b><br>Contact Motor Carrier</div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px; height: 24px; padding-left: 20px; font-size: 12px; color: #525252"><span style="width: 2px; height: 24px; background: #a3a3a3"></span>Yes</div>
+
+  <div style="{{ ns.check }}"><b>System check: ARO or SPI record?</b><br>Found → Alert 2 · None → skip to Alert 3</div>
+  <div style="display: flex; align-items: center; gap: 8px; height: 24px; padding-left: 20px; font-size: 12px; color: #525252"><span style="width: 2px; height: 24px; background: #a3a3a3"></span>Found</div>
+
+  <div style="display: flex; align-items: center; gap: 8px">
+    <div style="flex: 1 1 0; min-width: 0; {{ ns.a2 }}"><b>Alert 2</b><br>"ARO or SPI Record exists for this vehicle. Do you want to use the existing registration for issuing the title?"</div>
+    <span style="font-size: 12px; color: #525252; white-space: nowrap">Yes →</span>
+    <div style="width: 132px; flex-shrink: 0; {{ ns.keep }}"><b>New Title / Same reg</b><br>IRP not canceled</div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px; height: 24px; padding-left: 20px; font-size: 12px; color: #525252"><span style="width: 2px; height: 24px; background: #a3a3a3"></span>No (or None from the check)</div>
+
+  <div style="display: flex; align-items: center; gap: 8px">
+    <div style="flex: 1 1 0; min-width: 0; {{ ns.a3 }}"><b>Alert 3 · Confirmation Warning</b><br>"Are you sure you want to cancel the apportioned registration?"<br>No · Yes, cancel</div>
+    <span style="font-size: 12px; color: #525252; white-space: nowrap">No →</span>
+    <div style="width: 132px; flex-shrink: 0; {{ ns.stop2 }}"><b>Can't be processed</b><br>Contact Motor Carrier · Done</div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px; height: 24px; padding-left: 20px; font-size: 12px; color: #525252"><span style="width: 2px; height: 24px; background: #a3a3a3"></span>Yes</div>
+
+  <div style="{{ ns.cancel }}"><b>Current IRP registration canceled</b><br>New Title / New Owner</div>
+
+  <div style="margin-top: 12px; font-size: 12px; color: #525252">× on Alert 2 or 3 cancels and stays on Check-In.<span style="display: inline-block; margin-left: 6px; padding: 1px 6px; border: 1px dashed #7c3aed; border-radius: 4px; color: #5b21b6; font-size: 11px; font-weight: 400">To be confirmed</span></div>
+
+  <h3 style="margin: 22px 0 4px; font-size: 16px; line-height: 22px; font-weight: 500; color: #204e82">The four paths</h3>
+  <div style="font-size: 12px; color: #525252; margin-bottom: 10px">Click one to switch path and restart.</div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ paths }}" as="p" hint-placeholder-count="4">
+      <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.active }}" style="{{ p.style }}"><b>{{ p.title }}</b><br><span style="color: #525252">{{ p.steps }}</span></button>
+    </sc-for>
+  </div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"service":{"editor":"enum","options":["Title Only","Title and Registration"],"default":"Title Only"},"hasAroSpi":{"editor":"boolean","default":true},"startStep":{"editor":"enum","options":["Alert 1 – IRP notice","Alert 1 No – end of service","Ready to Add","Alert 2 – ARO/SPI","Alert 3 – Confirm cancel","Alert 3 No – cannot process","Landing – keep registration","Landing – IRP canceled"],"default":"Alert 1 – IRP notice"},"$preview":{"width":1920,"height":1220}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st0 = this.state || {};
+    const service = st0.svc !== undefined ? st0.svc : (this.props.service ?? 'Title Only');
+    const hasAro = st0.aro !== undefined ? st0.aro : (this.props.hasAroSpi ?? true);
+    const isTO = service === 'Title Only';
+    const startMap = { 'Alert 1 – IRP notice': 'a1', 'Alert 1 No – end of service': 'blocked', 'Ready to Add': 'ready', 'Alert 2 – ARO/SPI': 'a2', 'Alert 3 – Confirm cancel': 'a3', 'Alert 3 No – cannot process': 'stop2', 'Landing – keep registration': 'landYes', 'Landing – IRP canceled': 'landNo' };
+    const st = this.state || {};
+    const step = st.step !== undefined ? st.step : (startMap[this.props.startStep] || 'a1');
+    const tab = st.tab || 'main';
+    const go = (s) => () => this.setState({ step: s, tab: 'main', cw: null });
+    const restart = go('a1');
+
+    const modals = {
+      a1: { message: 'Changing ownership will cancel this IRP Apportioned Registration. Would you like to continue with the ' + service + '?',
+            yesLabel: 'Yes, Continue', hasX: false, onNo: go('blocked'), onYes: go('ready') },
+      a2: { message: 'ARO or SPI Record exists for this vehicle. Do you want to use the existing registration for issuing the title?',
+            hasX: true, onX: go('added'), onNo: go('a3'), onYes: go('landYes') },
+      a3: { title: 'Confirmation Warning', message: 'Are you sure you want to cancel the apportioned registration?', yesLabel: 'Yes, cancel',
+            hasX: true, onX: go('added'), onNo: go('stop2'), onYes: go('landNo') },
+      stop2: { message: 'The transaction cannot be processed. Advise the customer to contact Motor Carrier.', okLabel: 'Done', single: true,
+            hasX: false, onYes: go('stopped') }
+    };
+    const YES_LABEL = 'Yes';
+    const YES_STYLE = 'font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 11px 18px; background: #4a8fd8; border-color: #4a8fd8';
+    const m = modals[step];
+    const modal = m ? Object.assign({ title: 'Alert', okLabel: 'OK', single: false, onX: m.onNo, yesLabel: YES_LABEL, yesStyle: YES_STYLE }, m, { double: !m.single }) : { title: '', message: '', hasX: false, single: false, double: false, onNo: restart, onYes: restart, onX: restart };
+
+    const onLanding = step === 'landYes' || step === 'landNo';
+    const yes = step === 'landYes';
+    const added = ['added', 'a2', 'a3', 'stop2', 'stopped'].indexOf(step) >= 0;
+    const isTnrPage = yes || !isTO;
+
+    const existingOwner = 'EXISTING OWNER (from vehicle record)';
+    const notes = {
+      blocked: ['Proposed', 'Alert 1 No: clear stop. Same Service Prequal pop-up as today, but the message says what to do. Nothing changes on the record.'],
+      added: ['Proposed', 'Closing Alert 2 or 3 with × cancels and stays here. Today × acts like No and changes the owner.'],
+      stopped: ['Proposed', 'Alert 3 No: transaction not processed. Customer sent to Motor Carrier. Registration and title unchanged.'],
+      landYes: isTO
+        ? ['Proposed', 'Alert 2 Yes: new title, same registration, IRP stays. The service opens as Title and Registration.']
+        : ['Proposed', 'Alert 2 Yes: new title, same registration, IRP stays.'],
+      landNo: ['Proposed', 'Alert 3 Yes: IRP canceled, customer is the new owner. Today MAX opens this page with no IRP warning at all. Alert 3 is now the CSR’s one clear confirmation before the cancel.']
+    };
+    const n = notes[step];
+
+    const posMap = { a1: 'a1', blocked: 'stop1', ready: 'check', added: 'check', a2: 'a2', a3: 'a3', stop2: 'stop2', stopped: 'stop2', landYes: 'keep', landNo: 'cancel' };
+    const pos = posMap[step] || 'pick';
+    const base = ['pick', 'a1', 'check'];
+    const a3Trail = hasAro ? base.concat('a2', 'a3') : base.concat('a3');
+    const trails = {
+      pick: ['pick'], a1: ['pick', 'a1'], stop1: ['pick', 'a1', 'stop1'], check: base,
+      a2: base.concat('a2'), keep: base.concat('a2', 'keep'),
+      a3: a3Trail, stop2: a3Trail.concat('stop2'), cancel: a3Trail.concat('cancel')
+    };
+    const trail = trails[pos] || ['pick'];
+    const tones = { stop1: 'red', stop2: 'red', keep: 'green', cancel: 'green' };
+    const nodeStyle = (key) => {
+      const tone = tones[key];
+      const cur = key === pos;
+      const vis = trail.indexOf(key) !== -1;
+      const dim = !hasAro && (key === 'a2' || key === 'keep');
+      const bg = tone === 'red' ? '#fdecec' : tone === 'green' ? '#e8f6ee' : '#ffffff';
+      let ring = 'inset 0 0 0 1px #d4d4d4';
+      if (vis) ring = 'inset 0 0 0 2px #15803d';
+      if (cur) ring = 'inset 0 0 0 3px #0288d1, 0 0 0 4px rgba(2,136,209,.2)';
+      return 'box-sizing: border-box; border-radius: 8px; padding: 10px 12px; background: ' + bg + '; box-shadow: ' + ring + '; opacity: ' + (dim ? '0.35' : '1') + '; transition: box-shadow .2s';
+    };
+    const ns = {};
+    ['pick', 'a1', 'stop1', 'check', 'a2', 'keep', 'a3', 'stop2', 'cancel'].forEach(function (k) { ns[k] = nodeStyle(k); });
+    const pathLabel = service + (hasAro ? ' · with ARO/SPI record' : ' · no ARO/SPI record');
+    const pathDefs = [
+      { n: 1, svc: 'Title Only', aro: true, title: '1 · Title Only with ARO/SPI', steps: 'Alert 1 → Alert 2 → (Alert 3 if No)' },
+      { n: 2, svc: 'Title Only', aro: false, title: '2 · Title Only', steps: 'Alert 1 → Alert 3' },
+      { n: 3, svc: 'Title and Registration', aro: true, title: '3 · Title & Registration with ARO/SPI', steps: 'Alert 1 → Alert 2 → (Alert 3 if No)' },
+      { n: 4, svc: 'Title and Registration', aro: false, title: '4 · Title & Registration', steps: 'Alert 1 → Alert 3' }
+    ];
+    const badgeBase = 'display: inline-block; margin-top: 6px; padding: 1px 8px; border-radius: 10px; font-size: 11px; line-height: 16px; font-weight: 500; ';
+    const paths = pathDefs.map((d) => {
+      const active = d.svc === service && d.aro === hasAro;
+      return {
+        id: d.n, title: d.title, steps: d.steps, active: active ? 'true' : 'false',
+        status: '',
+        badgeStyle: badgeBase + 'display: none',
+        pick: () => this.setState({ svc: d.svc, aro: d.aro, step: 'a1', tab: 'main', cw: null }),
+        style: 'text-align: left; font-family: Roboto, Arial, sans-serif; font-size: 13px; line-height: 18px; color: #262626; min-height: 64px; padding: 10px 12px; border: 0; border-radius: 8px; cursor: pointer; background: ' + (active ? '#e6f3fb' : '#f5f5f5') + '; box-shadow: ' + (active ? 'inset 0 0 0 3px #0288d1' : 'inset 0 0 0 1px #d4d4d4')
+      };
+    });
+    const cur = pathDefs.filter((d) => d.svc === service && d.aro === hasAro)[0];
+    const pathStatus = '';
+    const pathStatusStyle = paths.filter((p) => p.active === 'true')[0].badgeStyle.replace('margin-top: 6px; ', 'margin-left: 6px; ');
+
+    const tabBase = 'padding: 10px 14px; font-family: Roboto, Arial, sans-serif; font-size: 13px; cursor: pointer; ';
+    const tabOn = tabBase + 'background: #fff; border: 1px solid #d4d4d4; border-bottom-color: #fff; border-radius: 4px 4px 0 0; margin-bottom: -1px; color: #262626';
+    const tabOff = tabBase + 'background: transparent; border: 0; color: #0288d1';
+    const locked = yes;
+    const lockedInput = 'flex: 1; min-width: 0; min-height: 29px; padding: 4px 7px; border: 1px solid #d4d4d4; border-radius: 4px 0 0 4px; font: inherit; ' + (locked ? 'background: #e5e5e5; color: #a3a3a3' : 'background: #fff; color: #262626');
+    const lockedCal = 'border-radius: 0 4px 4px 0; padding: 3px 6px; font-size: 20px; ' + (locked ? 'background: #e5e5e5; color: #a3a3a3' : 'background: #0288d1; color: #fff');
+    const lockedSelect = 'width: 100%; min-height: 29px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; ' + (locked ? 'background: #e5e5e5; color: #a3a3a3' : 'background: #fff');
+
+    const openNames = ['Manage Liens and Brands', 'Title and Registration', 'Print Title', 'Title Only', 'Title and Registration', 'Title and Registration', 'Title and Registration', 'Manage Liens and Brands', 'Print Title', 'Print Title'];
+    const openRows = added ? openNames.map((n2, i) => ({ id: i, service: n2, details: '' })) : [];
+    const row = { service: 'Registration Renewal', details: '2018 Ford F650', reason: 'The Registration Expiration Date is 12/31/2026' };
+    const suggested = [];
+    for (let i = 0; i < 10; i++) suggested.push(Object.assign({ id: i }, row));
+
+    return {
+      suggested: suggested, openRows: openRows, service: service,
+      svcValue: 'TitleRegistration-' + service,
+      showModal: !!m, modal: modal, restart: restart, openAlert: restart,
+      onCheckIn: !onLanding, onLanding: onLanding,
+      showGreen: false, showE1: false, showPrequal: step === 'blocked',
+      prequalLabel: 'End of service -', prequalMsg: 'Advise the customer to contact Motor Carrier.',
+      addEnabled: step === 'ready', addDisabled: step !== 'ready',
+      doAdd: go('added'),
+      added: added, notAdded: !added,
+      beginServices: hasAro ? go('a2') : go('a3'),
+      showAlertsBox: !yes, showNmvtis: !yes, alertsEmpty: false,
+      firstTab: isTnrPage ? 'Title and Registration' : 'Title',
+      onMainTab: tab === 'main', onOwnersTab: tab === 'owners',
+      mainTabSel: tab === 'main' ? 'true' : 'false', ownersTabSel: tab === 'owners' ? 'true' : 'false',
+      mainTabStyle: tab === 'main' ? tabOn : tabOff, ownersTabStyle: tab === 'owners' ? tabOn : tabOff,
+      showMainTab: () => this.setState({ tab: 'main' }), showOwnersTab: () => this.setState({ tab: 'owners' }),
+      ownershipDate: yes ? '12/07/2026' : '',
+      lockedInput: lockedInput, lockedCal: lockedCal, lockedSelect: lockedSelect,
+      ownerTab: yes ? existingOwner : 'SAMPLE CUSTOMER LLC',
+      ownerAddress: yes ? 'Existing owner’s address' : '123 Sample St, Anytown, AZ 85000',
+      roleSelect: 'width: 100%; min-height: 29px; border: 1px solid #d4d4d4; border-radius: 4px; font: inherit; ' + (yes ? 'background: #e5e5e5; color: #a3a3a3' : 'background: #fff'),
+      isTnrPage: isTnrPage, yesPath: yes,
+      showConfWarn: false,
+      confYes: () => this.setState({ cw: 'yes' }), confNo: () => this.setState({ cw: 'no' }),
+      showPrevTitle: step === 'landNo' && isTO,
+      prevTitle: [{ id: 1, label: 'Previous Odometer Reading', value: '10' }, { id: 2, label: 'Miles/Kilometers', value: 'Miles' }, { id: 3, label: 'Reading Type', value: 'Actual' }, { id: 4, label: 'Previous Reading Date', value: '06/26/2020' }, { id: 5, label: 'Previous Title State', value: 'AZ' }, { id: 6, label: 'Previous Title Number', value: 'A000554984' }, { id: 7, label: 'Previous Title Issue Date', value: '06/26/2020' }, { id: 8, label: 'Print Date', value: '' }],
+      showRenewQ: yes, showPrevReg: !yes && !isTO,
+      cardService: isTnrPage ? 'Title and Registration' : 'Title Only',
+      cardOwner: (yes && isTO) ? existingOwner : 'SAMPLE CUSTOMER LLC',
+      ns: ns, pathLabel: pathLabel, pathStatus: pathStatus, pathStatusStyle: pathStatusStyle, svcName: service, paths: paths,
+      showNote: !m && !!n, noteTitle: n ? n[0] : '', note: n ? n[1] : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

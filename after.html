@@ -500,7 +500,7 @@ a{color:#0288d1;text-decoration:none}a:hover{color:#204e82}
         <div style="padding: 20px 24px; border-bottom: 1px solid #e5e5e5; font-size: 16px; color: #262626; line-height: 1.4">{{ modal.message }}</div>
         <div style="padding: 16px 24px; display: flex; justify-content: flex-end; gap: 6px">
           <sc-if value="{{ modal.single }}" hint-placeholder-val="{{ false }}">
-            <button type="button" class="btn btn-primary" onClick="{{ modal.onYes }}" style="font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 11px 18px; background: #4a8fd8; border-color: #4a8fd8">OK</button>
+            <button type="button" class="btn btn-primary" onClick="{{ modal.onYes }}" style="font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 11px 18px; background: #4a8fd8; border-color: #4a8fd8">{{ modal.okLabel }}</button>
           </sc-if>
           <sc-if value="{{ modal.double }}" hint-placeholder-val="{{ true }}">
             <button type="button" class="btn" data-esc="2" onClick="{{ modal.onNo }}" style="font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 11px 18px">No</button>
@@ -596,7 +596,7 @@ class Component extends DCLogic {
     const YES_LABEL = 'Yes';
     const YES_STYLE = 'font-family: Roboto, Arial, sans-serif; font-size: 16px; padding: 11px 18px; background: #4a8fd8; border-color: #4a8fd8';
     const m = modals[step];
-    const modal = m ? Object.assign({ title: 'Alert', single: false, onX: m.onNo, yesLabel: YES_LABEL, yesStyle: YES_STYLE }, m, { double: !m.single }) : { title: '', message: '', hasX: false, single: false, double: false, onNo: restart, onYes: restart, onX: restart };
+    const modal = m ? Object.assign({ title: 'Alert', okLabel: 'OK', single: false, onX: m.onNo, yesLabel: YES_LABEL, yesStyle: YES_STYLE }, m, { double: !m.single }) : { title: '', message: '', hasX: false, single: false, double: false, onNo: restart, onYes: restart, onX: restart };
 
     const onLanding = step === 'landYes' || step === 'landNo';
     const yes = step === 'landYes';
